@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import IdoCourseBanner from "@/components/IdoCourseBanner";
+import EthicalHackingBanner from "@/components/EthicalHackingBanner";
 import { IDO_COURSE } from "@/lib/course";
 import { TECH_COURSES, SPIRITUAL_SECTIONS } from "@/lib/catalog";
 
@@ -74,7 +75,7 @@ export default function HomePage() {
               href="/courses/psc-ido"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-rose-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition-transform"
             >
-              🔥 New: PSC IDO Course <span className="line-through opacity-75">₹{IDO_COURSE.regularPrice}</span> ₹{IDO_COURSE.offerPrice} →
+              🔥 New: PSC IDO Course ₹{IDO_COURSE.offerPrice} →
             </Link>
           </div>
 
@@ -99,6 +100,7 @@ export default function HomePage() {
 
       {/* ── PAID COURSE AD ─────────────────────────── */}
       <IdoCourseBanner />
+      <EthicalHackingBanner />
 
       {/* ── TECH COURSES ─────────────────────────── */}
       <section id="tech-courses" className="px-4 sm:px-6 pt-12 pb-16">

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { IDO_COURSE, validateEnrollment } from "@/lib/course";
+import { IDO_COURSE, getPaidCourse, validateEnrollment } from "@/lib/course";
 import { supabaseAdmin, isEnrollmentDbConfigured, ENROLLMENTS_TABLE } from "@/lib/supabaseAdmin";
 
 export const dynamic = "force-dynamic";
@@ -8,15 +8,20 @@ export async function POST(req: Request) {
   let body: Record<string, string> = {};
   try { body = await req.json(); } catch { /* ignore */ }
 
+  // Older clients send no courseId: they are the PSC IDO page.
+  const course = body.courseId ? getPaidCourse(body.courseId) : IDO_COURSE;
+  if (!course) return NextResponse.json({ error: "Unknown course." }, { status: 400 });
+  if (!course.enrollmentOpen) return NextResponse.json({ error: "Enrollment for this course is not open yet." }, { status: 400 });
+
   const v = validateEnrollment(body);
   if ("error" in v) return NextResponse.json({ error: v.error }, { status: 400 });
 
   const record = {
-    course_id: IDO_COURSE.id,
+    course_id: course.id,
     name: v.name,
     phone: v.phone,
     utr: v.utr,
-    amount: IDO_COURSE.offerPrice,
+    amount: course.offerPrice,
     status: "pending" as const,
   };
 

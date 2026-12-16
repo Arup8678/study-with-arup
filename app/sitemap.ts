@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/exams/psc-ido/prepare",
     "/courses",
     "/courses/psc-ido",
+    "/courses/ethical-hacking-ai",
     "/courses/ai",
     "/courses/cybersecurity",
     "/courses/web-development",
