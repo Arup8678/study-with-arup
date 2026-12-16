@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import EnrollClient from "./EnrollClient";
+import CourseEnrollClient from "@/components/CourseEnrollClient";
+import { IDO_COURSE } from "@/lib/course";
 
 export const metadata: Metadata = {
   title: "PSC IDO Complete Course — ₹299 launch offer | Study With RootX",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <EnrollClient />;
+  return <CourseEnrollClient courseId={IDO_COURSE.id} />;
 }

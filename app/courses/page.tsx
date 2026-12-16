@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
-import { IDO_COURSE } from "@/lib/course";
+import { IDO_COURSE, ETHICAL_HACKING_COURSE as EH } from "@/lib/course";
 import { TECH_COURSES } from "@/lib/catalog";
 
 export const metadata: Metadata = {
@@ -45,6 +45,22 @@ export default function CoursesPage() {
       {/* Tech courses */}
       <section className="space-y-4">
         <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tech Skills</h2>
+        <Link
+          href={`/courses/${EH.slug}`}
+          className={`group block relative overflow-hidden rounded-2xl bg-gradient-to-r ${EH.theme.hero} text-white p-6 shadow-lg hover:-translate-y-1 transition-all`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-900 text-[10px] font-black uppercase tracking-widest">{EH.enrollmentOpen ? "Enrolling now" : "Coming soon"}</span>
+              <h3 className="mt-2 text-xl font-extrabold font-heading">🕵️ {EH.title}</h3>
+              <p className="text-white/85 text-sm">10 modules, legal hacking labs and AI-assisted security tools</p>
+            </div>
+            <div className="text-right">
+              <div className="text-white/75 line-through text-sm">₹{EH.regularPrice}</div>
+              <div className="text-3xl font-black">₹{EH.offerPrice}</div>
+            </div>
+          </div>
+        </Link>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {TECH_COURSES.map(c => (
             <Link

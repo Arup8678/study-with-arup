@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import IdoCourseBanner from "@/components/IdoCourseBanner";
+import EthicalHackingBanner from "@/components/EthicalHackingBanner";
 import { IDO_COURSE } from "@/lib/course";
 import { TECH_COURSES, SPIRITUAL_SECTIONS } from "@/lib/catalog";
 
@@ -99,6 +100,7 @@ export default function HomePage() {
 
       {/* ── PAID COURSE AD ─────────────────────────── */}
       <IdoCourseBanner />
+      <EthicalHackingBanner />
 
       {/* ── TECH COURSES ─────────────────────────── */}
       <section id="tech-courses" className="px-4 sm:px-6 pt-12 pb-16">

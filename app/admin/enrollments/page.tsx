@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Lock, RefreshCw, Check, X, RotateCcw, Search } from "lucide-react";
-import type { Enrollment, EnrollmentStatus } from "@/lib/course";
+import { courseTitle, type Enrollment, type EnrollmentStatus } from "@/lib/course";
 
 const BADGE: Record<EnrollmentStatus, string> = {
   pending: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
@@ -101,7 +101,7 @@ export default function EnrollmentsAdmin() {
       <div className="max-w-6xl mx-auto space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">PSC IDO course enrollments</h1>
+            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Course enrollments</h1>
             <p className="text-sm text-slate-500">Match each UTR against your bank / UPI statement for ₹299, then approve or reject.</p>
           </div>
           <div className="flex gap-2">
@@ -129,13 +129,14 @@ export default function EnrollmentsAdmin() {
         <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <table className="w-full text-sm">
             <thead className="text-left text-[11px] uppercase tracking-wider text-slate-500 bg-slate-50 dark:bg-slate-800/50">
-              <tr><th className="px-4 py-3">Submitted</th><th className="px-4 py-3">Name</th><th className="px-4 py-3">Phone</th><th className="px-4 py-3">UTR</th><th className="px-4 py-3">₹</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Action</th></tr>
+              <tr><th className="px-4 py-3">Submitted</th><th className="px-4 py-3">Course</th><th className="px-4 py-3">Name</th><th className="px-4 py-3">Phone</th><th className="px-4 py-3">UTR</th><th className="px-4 py-3">₹</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Action</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-100">
-              {shown.length === 0 && <tr><td colSpan={7} className="px-4 py-10 text-center text-slate-400">No enrollments here.</td></tr>}
+              {shown.length === 0 && <tr><td colSpan={8} className="px-4 py-10 text-center text-slate-400">No enrollments here.</td></tr>}
               {shown.map(r => (
                 <tr key={r.id}>
                   <td className="px-4 py-3 whitespace-nowrap text-slate-500">{new Date(r.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
+                  <td className="px-4 py-3 text-xs text-slate-500">{courseTitle(r.course_id)}</td>
                   <td className="px-4 py-3">{r.name}</td>
                   <td className="px-4 py-3"><a className="hover:underline" href={`https://wa.me/91${r.phone}`} target="_blank" rel="noopener noreferrer">{r.phone}</a></td>
                   <td className="px-4 py-3 font-mono">{r.utr}</td>
