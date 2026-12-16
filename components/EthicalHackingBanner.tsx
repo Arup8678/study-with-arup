@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ETHICAL_HACKING_COURSE as C } from "@/lib/course";
 
-const discount = Math.round((1 - C.offerPrice / C.regularPrice) * 100);
+const hasDiscount = C.regularPrice > C.offerPrice;
+const discount = hasDiscount ? Math.round((1 - C.offerPrice / C.regularPrice) * 100) : 0;
 
 export default function EthicalHackingBanner() {
   return (
@@ -38,9 +39,9 @@ export default function EthicalHackingBanner() {
           </div>
           <div className="flex md:flex-col items-center md:items-end gap-4">
             <div className="text-left md:text-right">
-              <div className="text-white/70 line-through text-sm">₹{C.regularPrice}</div>
+              {hasDiscount && <div className="text-white/70 line-through text-sm">₹{C.regularPrice}</div>}
               <div className="text-4xl font-black">₹{C.offerPrice}</div>
-              <div className="text-xs font-bold text-emerald-300">{discount}% off • {C.offerLabel}</div>
+              <div className="text-xs font-bold text-emerald-300">{hasDiscount ? `${discount}% off • ` : ""}{C.offerLabel}</div>
             </div>
             <span className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-400 text-slate-900 font-extrabold shadow-xl group-hover:bg-white transition-colors">
               {C.enrollmentOpen ? "Enroll Now →" : "View Course →"}

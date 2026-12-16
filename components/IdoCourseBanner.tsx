@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { IDO_COURSE } from "@/lib/course";
 
-const discount = Math.round((1 - IDO_COURSE.offerPrice / IDO_COURSE.regularPrice) * 100);
+const hasDiscount = IDO_COURSE.regularPrice > IDO_COURSE.offerPrice;
+const discount = hasDiscount ? Math.round((1 - IDO_COURSE.offerPrice / IDO_COURSE.regularPrice) * 100) : 0;
 
 export default function IdoCourseBanner() {
   return (
@@ -22,7 +23,7 @@ export default function IdoCourseBanner() {
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" /> New course
               </span>
               <span className="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-[11px] font-black tracking-widest uppercase">
-                Launch offer • {discount}% off
+                {hasDiscount ? `Launch offer • ${discount}% off` : 'Notes • MCQs • Mock tests'}
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold font-heading leading-tight drop-shadow">
@@ -35,7 +36,7 @@ export default function IdoCourseBanner() {
 
           <div className="flex md:flex-col items-center md:items-end justify-between gap-4">
             <div className="text-left md:text-right">
-              <div className="text-white/75 text-lg line-through leading-none">₹{IDO_COURSE.regularPrice}</div>
+              {hasDiscount && <div className="text-white/75 text-lg line-through leading-none">₹{IDO_COURSE.regularPrice}</div>}
               <div className="text-5xl sm:text-6xl font-black leading-none">₹{IDO_COURSE.offerPrice}</div>
             </div>
             <span className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-rose-600 font-extrabold shadow-xl group-hover:bg-yellow-300 group-hover:text-slate-900 transition-colors">

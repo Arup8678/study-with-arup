@@ -75,7 +75,7 @@ export default function HomePage() {
               href="/courses/psc-ido"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-rose-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition-transform"
             >
-              🔥 New: PSC IDO Course <span className="line-through opacity-75">₹{IDO_COURSE.regularPrice}</span> ₹{IDO_COURSE.offerPrice} →
+              🔥 New: PSC IDO Course ₹{IDO_COURSE.offerPrice} →
             </Link>
           </div>
 

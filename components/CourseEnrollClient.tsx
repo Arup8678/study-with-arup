@@ -23,7 +23,9 @@ function saveEnrollment(key: string, e: Enrollment) {
 export default function CourseEnrollClient({ courseId }: { courseId: string }) {
   const course: PaidCourse = getPaidCourse(courseId) ?? IDO_COURSE;
   const t = course.theme;
-  const discount = Math.round((1 - course.offerPrice / course.regularPrice) * 100);
+  const hasDiscount = course.regularPrice > course.offerPrice;
+  const discount = hasDiscount ? Math.round((1 - course.offerPrice / course.regularPrice) * 100) : 0;
+  const [redirecting, setRedirecting] = useState(false);
 
   const [step, setStep] = useState<Step>("details");
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
@@ -85,6 +87,11 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
       saveEnrollment(course.storageKey, data.enrollment);
       setEnrollment(data.enrollment);
       setStep("done");
+      // Send the student to the course WhatsApp group right after they submit the UTR.
+      if (course.whatsappGroup) {
+        setRedirecting(true);
+        setTimeout(() => { window.location.assign(course.whatsappGroup); }, 2500);
+      }
       document.getElementById("enroll-steps")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch {
       setError("Network error. Please check your connection and try again.");
@@ -109,7 +116,7 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
           <aside className={`lg:col-span-2 rounded-3xl overflow-hidden bg-gradient-to-br ${t.hero} text-white shadow-xl self-start`}>
             <div className="p-6 sm:p-8 space-y-5">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold tracking-widest uppercase">
-                <Sparkles className="w-3.5 h-3.5" /> {course.offerLabel} • {discount}% off
+                <Sparkles className="w-3.5 h-3.5" /> {course.offerLabel}{hasDiscount ? ` • ${discount}% off` : ""}
               </div>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold font-heading leading-tight">{course.title}</h1>
@@ -117,7 +124,7 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
               </div>
               <div className="flex items-end gap-3">
                 <span className="text-5xl font-black">₹{course.offerPrice}</span>
-                <span className="text-xl text-white/70 line-through mb-1">₹{course.regularPrice}</span>
+                {hasDiscount && <span className="text-xl text-white/70 line-through mb-1">₹{course.regularPrice}</span>}
               </div>
               {(course.startDate || course.duration || course.mode) && (
                 <ul className="space-y-1.5 text-xs font-semibold text-white/90">
@@ -169,8 +176,12 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
               <div className="space-y-5">
                 <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Enroll in the {course.shortName}</h2>
                 <div className="rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-                  <div className="flex justify-between px-4 py-3"><span className="text-slate-500">Course fee</span><span className="line-through text-slate-500">₹{course.regularPrice}</span></div>
-                  <div className="flex justify-between px-4 py-3"><span className="text-slate-500">Launch discount</span><span className="text-emerald-600 font-semibold">− ₹{course.regularPrice - course.offerPrice}</span></div>
+                  {hasDiscount ? (<>
+                    <div className="flex justify-between px-4 py-3"><span className="text-slate-500">Course fee</span><span className="line-through text-slate-500">₹{course.regularPrice}</span></div>
+                    <div className="flex justify-between px-4 py-3"><span className="text-slate-500">Discount</span><span className="text-emerald-600 font-semibold">− ₹{course.regularPrice - course.offerPrice}</span></div>
+                  </>) : (
+                    <div className="flex justify-between px-4 py-3"><span className="text-slate-500">Course fee</span><span className="text-slate-500">₹{course.regularPrice}</span></div>
+                  )}
                   <div className="flex justify-between px-4 py-3 font-bold text-base"><span className="text-slate-900 dark:text-white">You pay</span><span className={t.price}>₹{course.offerPrice}</span></div>
                 </div>
                 <button onClick={() => setStep("pay")} className={`w-full py-4 rounded-2xl bg-gradient-to-r ${t.button} text-white font-extrabold text-base shadow-lg transition-transform hover:scale-[1.01]`}>
@@ -255,6 +266,11 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
                   <div className="flex justify-between px-4 py-2.5"><span className="text-slate-500">Mobile</span><span>{enrollment.phone}</span></div>
                   <div className="flex justify-between px-4 py-2.5"><span className="text-slate-500">Amount</span><span>₹{enrollment.amount}</span></div>
                 </div>
+                {enrollment.status !== "rejected" && course.whatsappGroup && (
+                  <a href={course.whatsappGroup} target="_blank" rel="noopener noreferrer" className="block py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg">
+                    {redirecting ? "Opening WhatsApp group… tap here if it does not open" : "Join the course WhatsApp group →"}
+                  </a>
+                )}
                 <div className={`grid gap-3 ${course.afterEnroll ? "sm:grid-cols-2" : ""}`}>
                   {course.afterEnroll && <Link href={course.afterEnroll.href} className="py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold">{course.afterEnroll.label}</Link>}
                   <a href={`https://wa.me/91${course.supportPhone}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold">Send details on WhatsApp</a>

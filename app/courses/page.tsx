@@ -35,7 +35,7 @@ export default function CoursesPage() {
               <p className="text-white/85 text-sm">Notes, 925+ MCQs and 10 full mock tests</p>
             </div>
             <div className="text-right">
-              <div className="text-white/75 line-through text-sm">₹{IDO_COURSE.regularPrice}</div>
+              {IDO_COURSE.regularPrice > IDO_COURSE.offerPrice && <div className="text-white/75 line-through text-sm">₹{IDO_COURSE.regularPrice}</div>}
               <div className="text-3xl font-black">₹{IDO_COURSE.offerPrice}</div>
             </div>
           </div>
@@ -56,7 +56,7 @@ export default function CoursesPage() {
               <p className="text-white/85 text-sm">10 modules, legal hacking labs and AI-assisted security tools</p>
             </div>
             <div className="text-right">
-              <div className="text-white/75 line-through text-sm">₹{EH.regularPrice}</div>
+              {EH.regularPrice > EH.offerPrice && <div className="text-white/75 line-through text-sm">₹{EH.regularPrice}</div>}
               <div className="text-3xl font-black">₹{EH.offerPrice}</div>
             </div>
           </div>

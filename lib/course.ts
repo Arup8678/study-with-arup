@@ -14,6 +14,7 @@ export type PaidCourse = {
   regularPrice: number;
   offerPrice: number;
   offerLabel: string;
+  whatsappGroup: string;    // students are sent here right after submitting their UTR
   enrollmentOpen: boolean;  // false = show syllabus + "Notify me" instead of the payment steps
   startDate?: string;
   duration?: string;
@@ -41,6 +42,8 @@ export type PaidCourse = {
   };
 };
 
+export const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/LBW8DjSRqGoGRne0FSTKVi";
+
 const UPI_ID = process.env.NEXT_PUBLIC_UPI_ID || "amitsahu9083-2@oksbi";
 const UPI_PAYEE = process.env.NEXT_PUBLIC_UPI_PAYEE || "AMIT SAHU";
 
@@ -48,8 +51,9 @@ export const IDO_COURSE = {
   slug: "psc-ido",
   subtitle: "WBPSC Industrial Development Officer • by Study With RootX",
   shortName: "PSC IDO course",
-  offerLabel: "Launch offer",
+  offerLabel: "Course fee",
   enrollmentOpen: true,
+  whatsappGroup: WHATSAPP_GROUP_URL,
   storageKey: "rootx_ido_enrollment",
   afterEnroll: { href: "/exams/psc-ido/prepare", label: "Start Preparing →" },
   theme: {
@@ -61,8 +65,8 @@ export const IDO_COURSE = {
   },
   id: "psc-ido-2026",
   title: "WBPSC IDO Complete Course 2026",
-  regularPrice: 499,
-  offerPrice: 299,
+  regularPrice: 499, // same as offerPrice = no discount shown
+  offerPrice: 499,
   // To change the QR, replace public/payment-qr.png (keep the same file name) and update upiId/payeeName.
   qrImagePath: "/payment-qr.png",
   upiId: UPI_ID,
@@ -78,7 +82,7 @@ export const IDO_COURSE = {
 } satisfies PaidCourse;
 
 // ── Ethical Hacking (AI Powered) ─────────────────────────────
-// PLACEHOLDERS: regularPrice, offerPrice, startDate, duration and mode are draft values.
+// PLACEHOLDERS: startDate, duration and mode are draft values.
 // Change them here before launch; every page reads from this object.
 export const ETHICAL_HACKING_COURSE = {
   id: "ethical-hacking-ai-2027",
@@ -86,10 +90,11 @@ export const ETHICAL_HACKING_COURSE = {
   title: "Ethical Hacking (AI Powered)",
   subtitle: "Learn to find and fix security flaws, legally, with AI as your lab partner • by Study With RootX",
   shortName: "Ethical Hacking (AI Powered) course",
-  regularPrice: 1999, // PLACEHOLDER
-  offerPrice: 999,    // PLACEHOLDER
-  offerLabel: "Early-bird offer",
+  regularPrice: 499, // flat ₹499 (set regularPrice above offerPrice to show a discount)
+  offerPrice: 499,
+  offerLabel: "Course fee",
   enrollmentOpen: true,
+  whatsappGroup: WHATSAPP_GROUP_URL,
   startDate: "New batch: date to be announced", // PLACEHOLDER
   duration: "10 weeks • 2–3 classes a week",    // PLACEHOLDER
   mode: "Online (live + recorded), English & Bengali", // PLACEHOLDER
