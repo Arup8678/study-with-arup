@@ -4,6 +4,23 @@ import { supabaseAdmin, isEnrollmentDbConfigured, ENROLLMENTS_TABLE } from "@/li
 
 export const dynamic = "force-dynamic";
 
+type DbErr = { code?: string; message?: string; details?: string; hint?: string } | null;
+
+// Logs the real Supabase error (Vercel > Logs, "[enroll] ... failed") and classifies it.
+// The student is never blocked: the caller falls back to "stored: local" so they still get
+// their receipt and the WhatsApp group, and send their UTR to the owner on WhatsApp.
+function dbFailureReason(step: string, err: DbErr) {
+  console.error(`[enroll] ${step} failed`, { code: err?.code, message: err?.message, details: err?.details, hint: err?.hint });
+  const code = err?.code || "";
+  const msg = (err?.message || "").toLowerCase();
+  if (code === "42P01" || code === "PGRST205" || msg.includes("does not exist") || msg.includes("schema cache")) return "TABLE_MISSING";
+  if (code === "PGRST301" || code === "PGRST303" || msg.includes("invalid api key") || msg.includes("jwt")) return "BAD_SERVICE_KEY";
+  if (code === "42501" || msg.includes("permission denied")) return "PERMISSION_DENIED";
+  if (code === "23514" || code === "23502") return "CONSTRAINT_REJECTED";
+  if (msg.includes("fetch failed")) return "SUPABASE_UNREACHABLE";
+  return "DB_ERROR";
+}
+
 export async function POST(req: Request) {
   let body: Record<string, string> = {};
   try { body = await req.json(); } catch { /* ignore */ }
@@ -26,6 +43,7 @@ export async function POST(req: Request) {
   };
 
   if (!isEnrollmentDbConfigured || !supabaseAdmin) {
+    console.error("[enroll] FALLBACK, Supabase not configured:", { course: record.course_id, name: record.name, phone: record.phone, utr: record.utr });
     // No database yet: accept so the student isn't blocked, but nothing is stored server-side.
     return NextResponse.json({
       enrollment: { ...record, created_at: new Date().toISOString() },
@@ -35,7 +53,11 @@ export async function POST(req: Request) {
 
   const { data: existing, error: findErr } = await supabaseAdmin
     .from(ENROLLMENTS_TABLE).select("id, phone, status").eq("utr", v.utr).maybeSingle();
-  if (findErr) return NextResponse.json({ error: "Could not save right now. Please try again." }, { status: 500 });
+  if (findErr) {
+    const reason = dbFailureReason("lookup", findErr);
+    console.error("[enroll] FALLBACK, not stored in DB:", { course: record.course_id, name: record.name, phone: record.phone, utr: record.utr });
+    return NextResponse.json({ enrollment: { ...record, created_at: new Date().toISOString() }, stored: "local", reason });
+  }
   if (existing) {
     return NextResponse.json(
       { error: existing.phone === v.phone
@@ -48,7 +70,9 @@ export async function POST(req: Request) {
   const { data, error } = await supabaseAdmin.from(ENROLLMENTS_TABLE).insert(record).select().single();
   if (error) {
     if (error.code === "23505") return NextResponse.json({ error: "This UTR has already been used for another enrollment." }, { status: 409 });
-    return NextResponse.json({ error: "Could not save right now. Please try again." }, { status: 500 });
+    const reason = dbFailureReason("insert", error);
+    console.error("[enroll] FALLBACK, not stored in DB:", { course: record.course_id, name: record.name, phone: record.phone, utr: record.utr });
+    return NextResponse.json({ enrollment: { ...record, created_at: new Date().toISOString() }, stored: "local", reason });
   }
   return NextResponse.json({ enrollment: data, stored: "server" });
 }
