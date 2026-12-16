@@ -26,6 +26,8 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
   const hasDiscount = course.regularPrice > course.offerPrice;
   const discount = hasDiscount ? Math.round((1 - course.offerPrice / course.regularPrice) * 100) : 0;
   const [redirecting, setRedirecting] = useState(false);
+  // true when the server could not save the enrollment: the student must send the UTR on WhatsApp.
+  const [unsaved, setUnsaved] = useState(false);
 
   const [step, setStep] = useState<Step>("details");
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
@@ -88,7 +90,10 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
       setEnrollment(data.enrollment);
       setStep("done");
       // Send the student to the course WhatsApp group right after they submit the UTR.
-      if (course.whatsappGroup) {
+      const notSaved = data.stored === "local";
+      setUnsaved(notSaved);
+      // If it was not saved on our server, don't whisk them away before they send their UTR to us.
+      if (course.whatsappGroup && !notSaved) {
         setRedirecting(true);
         setTimeout(() => { window.location.assign(course.whatsappGroup); }, 2500);
       }
@@ -266,9 +271,14 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
                   <div className="flex justify-between px-4 py-2.5"><span className="text-slate-500">Mobile</span><span>{enrollment.phone}</span></div>
                   <div className="flex justify-between px-4 py-2.5"><span className="text-slate-500">Amount</span><span>₹{enrollment.amount}</span></div>
                 </div>
+                {unsaved && enrollment.status !== "rejected" && (
+                  <a href={`https://wa.me/91${course.supportPhone}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="block py-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold shadow-lg">
+                    Step 1: Send your payment details to us on WhatsApp
+                  </a>
+                )}
                 {enrollment.status !== "rejected" && course.whatsappGroup && (
                   <a href={course.whatsappGroup} target="_blank" rel="noopener noreferrer" className="block py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg">
-                    {redirecting ? "Opening WhatsApp group… tap here if it does not open" : "Join the course WhatsApp group →"}
+                    {redirecting ? "Opening WhatsApp group… tap here if it does not open" : unsaved ? "Step 2: Join the course WhatsApp group →" : "Join the course WhatsApp group →"}
                   </a>
                 )}
                 <div className={`grid gap-3 ${course.afterEnroll ? "sm:grid-cols-2" : ""}`}>
