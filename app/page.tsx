@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import IdoCourseBanner from "@/components/IdoCourseBanner";
 import EthicalHackingBanner from "@/components/EthicalHackingBanner";
+import LandingImageShowcase from "@/components/LandingImageShowcase";
 import { IDO_COURSE } from "@/lib/course";
 import { TECH_COURSES, SPIRITUAL_SECTIONS } from "@/lib/catalog";
 
@@ -97,6 +98,9 @@ export default function HomePage() {
         {/* Bottom fade */}
         <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F8FAFC] dark:from-[#0f172a] to-transparent" />
       </section>
+
+      {/* ── FOUNDER / BRAND IMAGE ─────────────────── */}
+      <LandingImageShowcase />
 
       {/* ── PAID COURSE AD ─────────────────────────── */}
       <IdoCourseBanner />
