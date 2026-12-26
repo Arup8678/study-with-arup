@@ -102,7 +102,7 @@ export default function EnrollmentsAdmin() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Course enrollments</h1>
-            <p className="text-sm text-slate-500">Match each UTR against your bank / UPI statement for the course fee (IDO ₹299, Ethical Hacking ₹499), then approve or reject.</p>
+            <p className="text-sm text-slate-500">Match each UTR against your bank / UPI statement for the course fee (₹499), then approve or reject.</p>
           </div>
           <div className="flex gap-2">
           <button onClick={logout} className="px-4 py-2 rounded-xl text-sm font-semibold text-rose-600 hover:underline">Logout</button>
