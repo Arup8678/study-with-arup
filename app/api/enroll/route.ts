@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { IDO_COURSE, getPaidCourse, validateEnrollment } from "@/lib/course";
+import { IDO_COURSE, couponPercent, getPaidCourse, normaliseCoupon, priceWithCoupon, validateEnrollment } from "@/lib/course";
 import { supabaseAdmin, isEnrollmentDbConfigured, ENROLLMENTS_TABLE } from "@/lib/supabaseAdmin";
 
 export const dynamic = "force-dynamic";
@@ -33,20 +33,28 @@ export async function POST(req: Request) {
   const v = validateEnrollment(body);
   if ("error" in v) return NextResponse.json({ error: v.error }, { status: 400 });
 
+  // Coupon is re-checked here so the stored amount can't be faked from the browser.
+  const couponCode = normaliseCoupon(body.coupon);
+  if (couponCode && couponPercent(couponCode) === null) {
+    return NextResponse.json({ error: "That coupon code is not valid." }, { status: 400 });
+  }
+  const coupon = couponCode || null;
+
   const record = {
     course_id: course.id,
     name: v.name,
     phone: v.phone,
     utr: v.utr,
-    amount: course.offerPrice,
+    amount: priceWithCoupon(course, coupon),
     status: "pending" as const,
   };
+  if (coupon) console.log("[enroll] coupon used", { course: course.id, coupon, amount: record.amount, utr: record.utr });
 
   if (!isEnrollmentDbConfigured || !supabaseAdmin) {
     console.error("[enroll] FALLBACK, Supabase not configured:", { course: record.course_id, name: record.name, phone: record.phone, utr: record.utr });
     // No database yet: accept so the student isn't blocked, but nothing is stored server-side.
     return NextResponse.json({
-      enrollment: { ...record, created_at: new Date().toISOString() },
+      enrollment: { ...record, coupon, created_at: new Date().toISOString() },
       stored: "local",
     });
   }
@@ -56,7 +64,7 @@ export async function POST(req: Request) {
   if (findErr) {
     const reason = dbFailureReason("lookup", findErr);
     console.error("[enroll] FALLBACK, not stored in DB:", { course: record.course_id, name: record.name, phone: record.phone, utr: record.utr });
-    return NextResponse.json({ enrollment: { ...record, created_at: new Date().toISOString() }, stored: "local", reason });
+    return NextResponse.json({ enrollment: { ...record, coupon, created_at: new Date().toISOString() }, stored: "local", reason });
   }
   if (existing) {
     return NextResponse.json(
@@ -72,7 +80,7 @@ export async function POST(req: Request) {
     if (error.code === "23505") return NextResponse.json({ error: "This UTR has already been used for another enrollment." }, { status: 409 });
     const reason = dbFailureReason("insert", error);
     console.error("[enroll] FALLBACK, not stored in DB:", { course: record.course_id, name: record.name, phone: record.phone, utr: record.utr });
-    return NextResponse.json({ enrollment: { ...record, created_at: new Date().toISOString() }, stored: "local", reason });
+    return NextResponse.json({ enrollment: { ...record, coupon, created_at: new Date().toISOString() }, stored: "local", reason });
   }
-  return NextResponse.json({ enrollment: data, stored: "server" });
+  return NextResponse.json({ enrollment: { ...data, coupon }, stored: "server" });
 }
