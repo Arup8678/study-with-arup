@@ -176,6 +176,7 @@ export type Enrollment = {
   phone: string;
   utr: string;
   amount: number;
+  coupon?: string | null;   // shown to the student and in the WhatsApp text; not a DB column
   status: EnrollmentStatus;
   created_at: string;
   reviewed_at?: string | null;
@@ -206,7 +207,31 @@ export function validateEnrollment(input: { name?: string; phone?: string; utr?:
   return { name, phone, utr } as const;
 }
 
-export function upiDeepLink(course: PaidCourse = IDO_COURSE) {
+// ── Coupon codes ─────────────────────────────────────────────
+// Code (UPPERCASE) → percent off the course fee. Works on every paid course.
+// To add a code, add a line here; to stop one, delete its line.
+export const COUPONS: Record<string, number> = {
+  ROOTX50: 50,
+};
+
+export function normaliseCoupon(v: string | undefined | null) {
+  return (v || "").trim().toUpperCase().replace(/\s+/g, "");
+}
+
+/** Returns the coupon's percent off, or null when the code is not valid. */
+export function couponPercent(code: string | undefined | null): number | null {
+  const c = normaliseCoupon(code);
+  return c && Object.prototype.hasOwnProperty.call(COUPONS, c) ? COUPONS[c] : null;
+}
+
+/** Price the student pays, in whole rupees, after an optional coupon. */
+export function priceWithCoupon(course: PaidCourse, code?: string | null) {
+  const pct = couponPercent(code);
+  if (pct === null) return course.offerPrice;
+  return Math.max(1, Math.round(course.offerPrice * (100 - pct) / 100));
+}
+
+export function upiDeepLink(course: PaidCourse = IDO_COURSE, amount: number = course.offerPrice) {
   // pa is left unencoded ("@" must stay literal for some UPI apps).
-  return `upi://pay?pa=${course.upiId}&pn=${encodeURIComponent(course.payeeName)}&am=${course.offerPrice}&cu=INR&tn=${encodeURIComponent("RootX " + course.shortName)}`;
+  return `upi://pay?pa=${course.upiId}&pn=${encodeURIComponent(course.payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent("RootX " + course.shortName)}`;
 }

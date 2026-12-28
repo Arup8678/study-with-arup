@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Copy, Check, Clock, XCircle, Smartphone, ShieldCheck, ArrowLeft, Sparkles, CalendarDays, MonitorPlay, Users, AlertTriangle, BellRing } from "lucide-react";
+import { CheckCircle2, Copy, Check, Clock, XCircle, Smartphone, ShieldCheck, ArrowLeft, Sparkles, CalendarDays, MonitorPlay, Users, AlertTriangle, BellRing, Ticket, X } from "lucide-react";
 import {
   IDO_COURSE, Enrollment, PaidCourse, UTR_REGEX, PHONE_REGEX, getPaidCourse,
-  normalisePhone, normaliseUtr, upiDeepLink,
+  normalisePhone, normaliseUtr, upiDeepLink, couponPercent, normaliseCoupon, priceWithCoupon,
 } from "@/lib/course";
 
 type Step = "details" | "pay" | "utr" | "done";
@@ -38,6 +38,21 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  // Coupon: couponInput is what the student types, coupon is the applied (valid) code.
+  const [couponInput, setCouponInput] = useState("");
+  const [coupon, setCoupon] = useState<string | null>(null);
+  const [couponMsg, setCouponMsg] = useState("");
+  const couponPct = couponPercent(coupon);
+  const payPrice = priceWithCoupon(course, coupon);
+
+  const applyCoupon = () => {
+    const code = normaliseCoupon(couponInput);
+    if (!code) { setCouponMsg("Please enter a coupon code."); return; }
+    if (couponPercent(code) === null) { setCoupon(null); setCouponMsg("Invalid coupon code."); return; }
+    setCoupon(code);
+    setCouponMsg("");
+  };
+  const removeCoupon = () => { setCoupon(null); setCouponInput(""); setCouponMsg(""); };
 
   // Restore a previous enrollment and refresh its status from the server.
   useEffect(() => {
@@ -82,7 +97,7 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
       const res = await fetch("/api/enroll", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ courseId: course.id, name, phone: phoneClean, utr: utrClean }),
+        body: JSON.stringify({ courseId: course.id, name, phone: phoneClean, utr: utrClean, coupon }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error || "Something went wrong. Please try again."); return; }
@@ -106,7 +121,7 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
   };
 
   const waText = enrollment
-    ? `Hi Study With RootX, I enrolled in the ${encodeURIComponent(course.shortName)}.%0AName: ${encodeURIComponent(enrollment.name)}%0APhone: ${enrollment.phone}%0AUTR: ${enrollment.utr}%0AAmount: Rs ${enrollment.amount}`
+    ? `Hi Study With RootX, I enrolled in the ${encodeURIComponent(course.shortName)}.%0AName: ${encodeURIComponent(enrollment.name)}%0APhone: ${enrollment.phone}%0AUTR: ${enrollment.utr}%0AAmount: Rs ${enrollment.amount}${enrollment.coupon ? `%0ACoupon: ${encodeURIComponent(enrollment.coupon)}` : ""}`
     : "";
 
   return (
@@ -128,8 +143,8 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
                 <p className="text-white/80 text-sm mt-1">{course.subtitle}</p>
               </div>
               <div className="flex items-end gap-3">
-                <span className="text-5xl font-black">₹{course.offerPrice}</span>
-                {hasDiscount && <span className="text-xl text-white/70 line-through mb-1">₹{course.regularPrice}</span>}
+                <span className="text-5xl font-black">₹{payPrice}</span>
+                {(hasDiscount || coupon) && <span className="text-xl text-white/70 line-through mb-1">₹{coupon ? course.offerPrice : course.regularPrice}</span>}
               </div>
               {(course.startDate || course.duration || course.mode) && (
                 <ul className="space-y-1.5 text-xs font-semibold text-white/90">
@@ -187,10 +202,28 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
                   </>) : (
                     <div className="flex justify-between px-4 py-3"><span className="text-slate-500">Course fee</span><span className="text-slate-500">₹{course.regularPrice}</span></div>
                   )}
-                  <div className="flex justify-between px-4 py-3 font-bold text-base"><span className="text-slate-900 dark:text-white">You pay</span><span className={t.price}>₹{course.offerPrice}</span></div>
+                  {coupon && couponPct !== null && (
+                    <div className="flex justify-between px-4 py-3"><span className="text-slate-500">Coupon <b className="font-mono">{coupon}</b> ({couponPct}% off)</span><span className="text-emerald-600 font-semibold">− ₹{course.offerPrice - payPrice}</span></div>
+                  )}
+                  <div className="flex justify-between px-4 py-3 font-bold text-base"><span className="text-slate-900 dark:text-white">You pay</span><span className={t.price}>₹{payPrice}</span></div>
                 </div>
+                {coupon ? (
+                  <div className="flex items-center justify-between gap-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-4 py-3 text-sm">
+                    <span className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold"><Ticket className="w-4 h-4" /> {coupon} applied. You save ₹{course.offerPrice - payPrice}!</span>
+                    <button type="button" onClick={removeCoupon} aria-label="Remove coupon" className="p-1 rounded-md text-slate-500 hover:bg-emerald-100 dark:hover:bg-emerald-900"><X className="w-4 h-4" /></button>
+                  </div>
+                ) : (
+                  <div>
+                    <label htmlFor="coupon" className="text-xs font-bold uppercase tracking-wider text-slate-500">Have a coupon code?</label>
+                    <div className="mt-1 flex gap-2">
+                      <input id="coupon" value={couponInput} onChange={e => { setCouponInput(e.target.value.toUpperCase()); setCouponMsg(""); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); applyCoupon(); } }} placeholder="Enter coupon code" autoComplete="off" className={`flex-1 min-w-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-4 py-3 font-mono uppercase tracking-wider text-slate-900 dark:text-white outline-none focus:ring-2 ${t.ring}`} />
+                      <button type="button" onClick={applyCoupon} className="px-5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm">Apply</button>
+                    </div>
+                    {couponMsg && <p className="mt-1.5 text-xs text-rose-600">{couponMsg}</p>}
+                  </div>
+                )}
                 <button onClick={() => setStep("pay")} className={`w-full py-4 rounded-2xl bg-gradient-to-r ${t.button} text-white font-extrabold text-base shadow-lg transition-transform hover:scale-[1.01]`}>
-                  Pay ₹{course.offerPrice} →
+                  Pay ₹{payPrice} →
                 </button>
                 <p className="text-xs text-slate-500 flex items-center gap-1.5"><ShieldCheck className="w-4 h-4" /> Pay by any UPI app: Google Pay, PhonePe, Paytm, BHIM.</p>
               </div>
@@ -198,7 +231,7 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
 
             {step === "pay" && (
               <div className="space-y-5 text-center">
-                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Scan &amp; pay ₹{course.offerPrice}</h2>
+                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Scan &amp; pay ₹{payPrice}</h2>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={course.qrImagePath} alt={`UPI QR code for ${course.payeeName}`} className="mx-auto w-64 sm:w-72 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white" />
                 <div className="inline-flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm">
@@ -208,8 +241,8 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
                     {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-slate-500" />}
                   </button>
                 </div>
-                <p className="text-xs text-slate-500">Payee name: <b>{course.payeeName}</b>. Enter exactly ₹{course.offerPrice}.</p>
-                <a href={upiDeepLink(course)} className={`${isMobile ? "flex" : "hidden"} items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold`}>
+                <p className="text-xs text-slate-500">Payee name: <b>{course.payeeName}</b>. Enter exactly ₹{payPrice}.</p>
+                <a href={upiDeepLink(course, payPrice)} className={`${isMobile ? "flex" : "hidden"} items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold`}>
                   <Smartphone className="w-4 h-4" /> Pay with UPI app
                 </a>
                 <button onClick={() => setStep("utr")} className={`w-full py-4 rounded-2xl bg-gradient-to-r ${t.button} text-white font-extrabold shadow-lg`}>
@@ -222,7 +255,7 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
             {step === "utr" && (
               <form onSubmit={submit} className="space-y-4">
                 <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Confirm your payment</h2>
-                <p className="text-sm text-slate-500">Open your UPI app → the ₹{course.offerPrice} payment → copy the <b>12-digit UTR / UPI Ref. No.</b></p>
+                <p className="text-sm text-slate-500">Open your UPI app → the ₹{payPrice} payment → copy the <b>12-digit UTR / UPI Ref. No.</b></p>
                 <label className="block">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Full name</span>
                   <input value={name} onChange={e => setName(e.target.value)} autoComplete="name" required className={`mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-4 py-3 text-slate-900 dark:text-white outline-none focus:ring-2 ${t.ring}`} />
@@ -270,6 +303,7 @@ export default function CourseEnrollClient({ courseId }: { courseId: string }) {
                   <div className="flex justify-between px-4 py-2.5"><span className="text-slate-500">UTR</span><span className="font-mono">{enrollment.utr}</span></div>
                   <div className="flex justify-between px-4 py-2.5"><span className="text-slate-500">Mobile</span><span>{enrollment.phone}</span></div>
                   <div className="flex justify-between px-4 py-2.5"><span className="text-slate-500">Amount</span><span>₹{enrollment.amount}</span></div>
+                  {enrollment.coupon && <div className="flex justify-between px-4 py-2.5"><span className="text-slate-500">Coupon</span><span className="font-mono">{enrollment.coupon}</span></div>}
                 </div>
                 {unsaved && enrollment.status !== "rejected" && (
                   <a href={`https://wa.me/91${course.supportPhone}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="block py-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold shadow-lg">
