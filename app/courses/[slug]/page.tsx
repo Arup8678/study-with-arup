@@ -17,6 +17,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title: `${c.title} Course | Study With RootX`,
     description: c.description,
+    alternates: { canonical: `/courses/${c.slug}` },
   };
 }
 

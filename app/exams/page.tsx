@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Shield, ChevronRight, ExternalLink, Search } from "lucide-react";
 import { dbService } from "@/services/db";
+import { EXAMS_DATA } from "@/services/mockData";
 import { Exam } from "@/types";
 
 const EXAM_GRADIENTS: Record<string, string> = {
@@ -40,7 +41,7 @@ const CATEGORIES = [
 ];
 
 export default function ExamsPage() {
-  const [exams, setExams] = useState<Exam[]>([]);
+  const [exams, setExams] = useState<Exam[]>(EXAMS_DATA);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
 
