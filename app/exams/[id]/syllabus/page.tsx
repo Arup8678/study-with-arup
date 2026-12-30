@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FileText, AlertCircle, CheckCircle, ExternalLink, ShieldCheck } from "lucide-react";
 import { dbService } from "@/services/db";
+import { EXAMS_DATA } from "@/services/mockData";
 import { Exam } from "@/types";
 
 export default function SyllabusPage({ params }: { params: { id: string } }) {
   const examId = params?.id;
   const router = useRouter();
-  const [exam, setExam] = useState<Exam | null>(null);
+  const [exam, setExam] = useState<Exam | null>(() => EXAMS_DATA.find(e => e.id === examId) ?? null);
 
   useEffect(() => {
     if (!examId) return;

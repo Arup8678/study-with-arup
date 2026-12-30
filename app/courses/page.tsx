@@ -11,6 +11,7 @@ import { TECH_COURSES } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Courses: PSC IDO, WB Panchayat, KP Constable, AI, Cybersecurity, Web Development | Study With RootX",
+  alternates: { canonical: "/courses" },
   description: "All Study With RootX courses: WBPSC IDO, WB Panchayat and Kolkata Police Constable exam courses plus upcoming AI, Cybersecurity and Full-Stack Web Development (Frontend, Backend, Database) courses.",
 };
 
