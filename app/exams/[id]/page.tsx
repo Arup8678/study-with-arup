@@ -7,6 +7,7 @@ import { ExternalLink, ChevronRight } from "lucide-react";
 import { dbService } from "@/services/db";
 import { EXAMS_DATA } from "@/services/mockData";
 import { Exam } from "@/types";
+import { PAID_COURSES } from "@/lib/course";
 
 const EXAM_GRADIENTS: Record<string, string> = {
   "wbp-constable":  "from-blue-600 to-indigo-700",
@@ -85,6 +86,8 @@ export default function ExamDetailPage({ params }: { params: { id: string } }) {
   }
 
   const gradient = EXAM_GRADIENTS[examId] || "from-blue-600 to-indigo-700";
+  // Paid course with the same slug as this exam (e.g. /exams/wbp-constable → /courses/wbp-constable).
+  const course = PAID_COURSES.find(c => c.slug === examId && c.enrollmentOpen);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-20 pb-16">
@@ -134,6 +137,20 @@ export default function ExamDetailPage({ params }: { params: { id: string } }) {
             )}
           </div>
         </div>
+
+        {course && (
+          <Link
+            href={`/courses/${course.slug}`}
+            className={`flex items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r ${course.theme.hero} text-white shadow-lg hover:scale-[1.01] transition-transform`}
+          >
+            <div className="min-w-0">
+              <div className="text-[11px] font-black tracking-widest uppercase text-white/80">Full course</div>
+              <div className="font-extrabold leading-tight">{course.title}</div>
+              <div className="text-xs text-white/80 mt-0.5">Live + recorded classes • mock tests • doubt clearing</div>
+            </div>
+            <span className="flex-shrink-0 px-4 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm">Join ₹{course.offerPrice} →</span>
+          </Link>
+        )}
 
         {/* 4 Option Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

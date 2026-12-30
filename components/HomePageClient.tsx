@@ -6,7 +6,7 @@ import IdoCourseBanner from "@/components/IdoCourseBanner";
 import EthicalHackingBanner from "@/components/EthicalHackingBanner";
 import NewExamCoursesBanner from "@/components/NewExamCoursesBanner";
 import LandingImageShowcase from "@/components/LandingImageShowcase";
-import { IDO_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE } from "@/lib/course";
+import { IDO_COURSE, WBP_CONSTABLE_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE } from "@/lib/course";
 import { TECH_COURSES, SPIRITUAL_SECTIONS } from "@/lib/catalog";
 
 const EXAM_PILLS = [
@@ -78,6 +78,12 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-rose-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition-transform"
             >
               🔥 New: PSC IDO Course ₹{IDO_COURSE.offerPrice} →
+            </Link>
+            <Link
+              href={`/courses/${WBP_CONSTABLE_COURSE.slug}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition-transform"
+            >
+              🛡️ New: WBP Constable ₹{WBP_CONSTABLE_COURSE.offerPrice} →
             </Link>
             <Link
               href={`/courses/${PANCHAYAT_COURSE.slug}`}

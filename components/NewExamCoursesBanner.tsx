@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { PANCHAYAT_COURSE, KP_CONSTABLE_COURSE } from "@/lib/course";
+import { WBP_CONSTABLE_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE } from "@/lib/course";
 
 const CARDS = [
+  { c: WBP_CONSTABLE_COURSE, emoji: "🛡️", tag: "Best in WB", blurb: "West Bengal's best WBP Constable course: Prelims + Final, PYQs, full mocks, PET/PMT and interview guidance." },
   { c: PANCHAYAT_COURSE, emoji: "🏡", tag: "WBPSC Panchayat", blurb: "English, Bengali, Arithmetic, GK & Panchayati Raj: full syllabus for Gram Panchayat posts." },
   { c: KP_CONSTABLE_COURSE, emoji: "👮", tag: "New syllabus", blurb: "Prelims + Final (GK, Maths, Reasoning, English) with PET/PMT and interview guidance." },
 ];
@@ -11,7 +12,7 @@ const SUPPORT = ["🎥 Live classes", "📼 Recorded classes", "📝 Chapter-wis
 export default function NewExamCoursesBanner() {
   return (
     <section className="px-4 sm:px-6 pt-6 sm:pt-8">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {CARDS.map(({ c, emoji, tag, blurb }) => (
           <Link
             key={c.id}

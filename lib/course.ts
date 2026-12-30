@@ -270,7 +270,72 @@ export const KP_CONSTABLE_COURSE = {
   },
 } satisfies PaidCourse;
 
-export const PAID_COURSES: PaidCourse[] = [IDO_COURSE, ETHICAL_HACKING_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE];
+// ── WBP Constable 2026 (West Bengal Police) ─────────────────
+// Flagship constable course. PLACEHOLDERS: startDate, duration and mode are draft values.
+export const WBP_CONSTABLE_COURSE = {
+  id: "wbp-constable-2026",
+  slug: "wbp-constable",
+  title: "WBP Constable Complete Course 2026",
+  subtitle: "West Bengal's best WBP Constable course • Prelims + Final + PET/PMT + Interview • by Study With RootX",
+  shortName: "WBP Constable course",
+  regularPrice: 299, // flat ₹299 (set regularPrice above offerPrice to show a discount)
+  offerPrice: 299,
+  offerLabel: "Course fee",
+  enrollmentOpen: true,
+  whatsappGroup: WHATSAPP_GROUP_URL,
+  startDate: "New batch: date to be announced",          // PLACEHOLDER
+  duration: "4 months • 6 live classes a week",          // PLACEHOLDER
+  mode: "Online (live + recorded), Bengali & English",   // PLACEHOLDER
+  qrImagePath: "/payment-qr.png",
+  upiId: UPI_ID,
+  payeeName: UPI_PAYEE,
+  supportPhone: "8944907578",
+  storageKey: "rootx_wbp_constable_enrollment",
+  afterEnroll: { href: "/exams/wbp-constable/prepare", label: "Start Preparing →" },
+  features: [
+    ...EXAM_SUPPORT_FEATURES,
+    "Complete Prelims + Final syllabus: GK, Maths, Reasoning & English",
+    "WBP previous-year questions solved chapter-wise",
+    "West Bengal special GK capsule + monthly current affairs",
+    "PET/PMT training plan and interview (15 marks) guidance",
+  ],
+  audience: [
+    "Madhyamik-pass candidates applying for WBP Constable / Lady Constable",
+    "Candidates preparing for both the Prelims and the Final written exam",
+    "Beginners who need Maths and Reasoning from the basics, in Bengali",
+    "Repeaters who want more mock tests and PYQ practice",
+  ],
+  outcomes: [
+    "Clear the Prelims (100 marks: GK, Maths, Reasoning) with a safe score",
+    "Score high in the Final written exam (85 marks: GK 25, Maths 25, Reasoning 25, English 10)",
+    "Practise every chapter with a chapter-wise mock test and previous-year questions",
+    "Take full mock tests in the real OMR pattern with 0.25 negative marking",
+    "Be ready for the PET/PMT, interview and medical",
+  ],
+  modules: [
+    { title: "General Awareness & GK", topics: ["Indian & WB history, geography, polity, economy", "General science", "West Bengal special GK (districts, rivers, schemes, culture)", "Current affairs: monthly capsules"] },
+    { title: "Elementary Mathematics (Madhyamik level)", topics: ["Number system, simplification, HCF & LCM", "Percentage, ratio, average, ages", "Profit & loss, simple & compound interest", "Time & work, speed & distance, mensuration"] },
+    { title: "Reasoning & Logical Analysis", topics: ["Series, analogy, coding-decoding", "Blood relation, direction, ranking", "Syllogism, Venn diagram, visual memory", "Non-verbal reasoning"] },
+    { title: "English (Final exam)", topics: ["Grammar basics", "Vocabulary: synonyms & antonyms", "Fill in the blanks, error spotting", "Comprehension"] },
+    { title: "PYQ, Mock Tests & Revision", topics: ["WBP previous-year papers solved", "Chapter-wise tests for every topic", "Full Prelims + Final mock tests (OMR pattern) with all-WB rank", "Short revision notes before the exam"] },
+    { title: "PET/PMT, Interview & Medical", topics: ["PET running plan (male 1600 m, female 800 m)", "PMT height & chest standards", "Interview guidance (15 marks)", "Document & medical checklist"] },
+  ],
+  notice: {
+    title: "Exam pattern note",
+    points: [
+      "Pattern shown is the latest WBP Constable pattern as published. Always check the official WBPRB notice (prb.wb.gov.in) for your recruitment year.",
+    ],
+  },
+  theme: {
+    hero: "from-indigo-900 via-blue-800 to-amber-600",
+    button: "from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700",
+    step: "bg-amber-500",
+    ring: "focus:ring-amber-500",
+    price: "text-amber-600",
+  },
+} satisfies PaidCourse;
+
+export const PAID_COURSES: PaidCourse[] = [IDO_COURSE, WBP_CONSTABLE_COURSE, ETHICAL_HACKING_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE];
 
 export function getPaidCourse(id: string | undefined | null): PaidCourse | undefined {
   return PAID_COURSES.find(c => c.id === id);
