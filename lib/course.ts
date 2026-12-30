@@ -154,7 +154,123 @@ export const ETHICAL_HACKING_COURSE = {
   },
 } satisfies PaidCourse;
 
-export const PAID_COURSES: PaidCourse[] = [IDO_COURSE, ETHICAL_HACKING_COURSE];
+// ── Shared "all support" features of the ₹399 exam courses ──
+const EXAM_SUPPORT_FEATURES = [
+  "Live classes with the teacher (Bengali + English)",
+  "Recorded classes: watch any missed class again, any time",
+  "Chapter-wise mock tests after every topic",
+  "Full-length mock tests in the real exam pattern",
+  "Doubt clearing: live doubt sessions + WhatsApp doubt support",
+] as const;
+
+// ── WB Panchayat (Gram Panchayat recruitment) ───────────────
+// PLACEHOLDERS: startDate, duration and mode are draft values.
+export const PANCHAYAT_COURSE = {
+  id: "wb-panchayat-2026",
+  slug: "wb-panchayat",
+  title: "WBPSC Panchayat Complete Course 2026",
+  subtitle: "WB Gram Panchayat recruitment (Executive Assistant, Secretary, Sahayak, DEO & more) • by Study With RootX",
+  shortName: "WB Panchayat course",
+  regularPrice: 399, // flat ₹399 (set regularPrice above offerPrice to show a discount)
+  offerPrice: 399,
+  offerLabel: "Course fee",
+  enrollmentOpen: true,
+  whatsappGroup: WHATSAPP_GROUP_URL,
+  startDate: "New batch: date to be announced",          // PLACEHOLDER
+  duration: "3 months • 5 live classes a week",          // PLACEHOLDER
+  mode: "Online (live + recorded), Bengali & English",   // PLACEHOLDER
+  qrImagePath: "/payment-qr.png",
+  upiId: UPI_ID,
+  payeeName: UPI_PAYEE,
+  supportPhone: "8944907578",
+  storageKey: "rootx_panchayat_enrollment",
+  afterEnroll: { href: "/exams/wb-panchayat/prepare", label: "Start Preparing →" },
+  features: [...EXAM_SUPPORT_FEATURES, "Full syllabus: English, Bengali, Arithmetic, GK & Panchayati Raj"],
+  audience: [
+    "Madhyamik / HS / graduate candidates applying for WB Gram Panchayat posts",
+    "Candidates for Executive Assistant, Secretary, Nirman Sahayak, Sahayak, DEO and Accounts Clerk posts",
+    "Beginners who need the full syllabus from the basics, in Bengali",
+  ],
+  outcomes: [
+    "Cover the full written-exam syllabus (85 marks) subject by subject",
+    "Master Panchayati Raj, the 73rd Amendment and WB rural schemes",
+    "Practise every chapter with a chapter-wise mock test",
+    "Take full mock tests in the real OMR pattern with negative-marking practice",
+    "Get ready for the 15-mark interview",
+  ],
+  modules: [
+    { title: "English (25 marks)", topics: ["Grammar: tense, article, preposition, voice, narration", "Synonyms & antonyms", "One-word substitution, idioms & phrases", "Sentence correction & comprehension"] },
+    { title: "Bengali / বাংলা (25 marks)", topics: ["ব্যাকরণ: সন্ধি, সমাস, কারক, প্রত্যয়", "সমার্থক ও বিপরীতার্থক শব্দ", "বাগধারা ও প্রবাদ", "বাংলা সাহিত্য ও অনুচ্ছেদ"] },
+    { title: "Arithmetic (25 marks)", topics: ["Number system, HCF & LCM, simplification", "Percentage, ratio, average, ages", "Profit & loss, simple & compound interest", "Time & work, speed, distance & time"] },
+    { title: "General Knowledge & Rural Development", topics: ["Panchayati Raj, 73rd Amendment, WB Panchayat Act 1973", "WB & central rural schemes (MGNREGA, PMAY-G, Lakshmir Bhandar, Karmashree…)", "Indian & WB history, geography, polity", "Current affairs"] },
+    { title: "Mock Tests & Interview", topics: ["Chapter-wise tests for every topic", "Full-length mock tests (OMR pattern)", "Previous-year question practice", "Interview guidance (15 marks)"] },
+  ],
+  theme: {
+    hero: "from-green-600 via-emerald-600 to-teal-600",
+    button: "from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700",
+    step: "bg-emerald-600",
+    ring: "focus:ring-emerald-500",
+    price: "text-emerald-700",
+  },
+} satisfies PaidCourse;
+
+// ── Kolkata Police Constable (new syllabus) ─────────────────
+// PLACEHOLDERS: startDate, duration and mode are draft values.
+export const KP_CONSTABLE_COURSE = {
+  id: "kp-constable-2026",
+  slug: "kp-constable",
+  title: "KP Constable Complete Course 2026 (New Syllabus)",
+  subtitle: "Kolkata Police Constable • Prelims + Final + PET/PMT guidance • by Study With RootX",
+  shortName: "KP Constable course",
+  regularPrice: 399, // flat ₹399 (set regularPrice above offerPrice to show a discount)
+  offerPrice: 399,
+  offerLabel: "Course fee",
+  enrollmentOpen: true,
+  whatsappGroup: WHATSAPP_GROUP_URL,
+  startDate: "New batch: date to be announced",          // PLACEHOLDER
+  duration: "3 months • 5 live classes a week",          // PLACEHOLDER
+  mode: "Online (live + recorded), Bengali & English",   // PLACEHOLDER
+  qrImagePath: "/payment-qr.png",
+  upiId: UPI_ID,
+  payeeName: UPI_PAYEE,
+  supportPhone: "8944907578",
+  storageKey: "rootx_kp_constable_enrollment",
+  features: [...EXAM_SUPPORT_FEATURES, "New syllabus: Prelims (GK, Maths, Reasoning) + Final (with English)"],
+  audience: [
+    "Madhyamik-pass candidates applying for Kolkata Police Constable / Lady Constable",
+    "Candidates preparing for both the Prelims and the Final written exam",
+    "Beginners who need Maths and Reasoning from the basics, in Bengali",
+  ],
+  outcomes: [
+    "Clear the qualifying Prelims (100 Qs: GK 40, Maths 30, Reasoning 30)",
+    "Score high in the Final written exam (85 marks: GK 25, English 10, Maths 25, Reasoning 25)",
+    "Practise every chapter with a chapter-wise mock test",
+    "Take full mock tests in the real OMR pattern with 0.25 negative marking",
+    "Prepare for the PET/PMT and the 15-mark interview",
+  ],
+  modules: [
+    { title: "General Awareness & GK", topics: ["Indian & WB history, geography, polity", "Science basics", "Kolkata & West Bengal special GK", "Current affairs"] },
+    { title: "Elementary Mathematics", topics: ["Number system, simplification, HCF & LCM", "Percentage, ratio, average", "Profit & loss, interest", "Time & work, speed & distance, mensuration"] },
+    { title: "Reasoning & Logical Analysis", topics: ["Series, analogy, coding-decoding", "Blood relation, direction, ranking", "Syllogism, Venn diagram", "Non-verbal reasoning"] },
+    { title: "English (Final exam)", topics: ["Grammar basics", "Vocabulary: synonyms & antonyms", "Fill in the blanks, error spotting", "Comprehension"] },
+    { title: "Mock Tests, PET/PMT & Interview", topics: ["Chapter-wise tests for every topic", "Full Prelims + Final mock tests (OMR pattern)", "PET running plan (1600 m / 800 m) & PMT standards", "Interview guidance (15 marks)"] },
+  ],
+  notice: {
+    title: "Exam pattern note",
+    points: [
+      "Pattern shown is the latest (new) Kolkata Police Constable pattern as published. Always check the official WBPRB notice for your recruitment year.",
+    ],
+  },
+  theme: {
+    hero: "from-blue-900 via-indigo-800 to-sky-700",
+    button: "from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700",
+    step: "bg-blue-700",
+    ring: "focus:ring-blue-600",
+    price: "text-blue-700",
+  },
+} satisfies PaidCourse;
+
+export const PAID_COURSES: PaidCourse[] = [IDO_COURSE, ETHICAL_HACKING_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE];
 
 export function getPaidCourse(id: string | undefined | null): PaidCourse | undefined {
   return PAID_COURSES.find(c => c.id === id);
