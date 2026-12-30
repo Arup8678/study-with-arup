@@ -1,4 +1,5 @@
 import { IDO_SUBJECTS, IDO_SUBJECT_IDS, IDO_TOPICS } from "./idoData";
+import { SEO_BLOG_POSTS } from "./blogPosts";
 import { Exam, Subject, Topic, Quiz, MockTest, BlogItem, NotificationItem, LeaderboardUser, QuizQuestion } from "@/types";
 
 // ─────────────────────────────────────────────
@@ -1739,7 +1740,7 @@ Learn 10 synonyms/antonyms daily. Practice tense correction and active-passive c
 - Month 2: Mathematics all topics with shortcuts  
 - Month 3: Reasoning full practice + English vocab
 - Month 4: Full mock tests + revision`,
-    author: "Exam Bangla Team",
+    author: "Study With RootX Team",
     date: "2025-06-01",
     category: "WBP Constable",
     slug: "wbp-constable-preparation-strategy",
@@ -1766,7 +1767,7 @@ Learn 10 synonyms/antonyms daily. Practice tense correction and active-passive c
 2. Skip difficult GK questions (come back later)
 3. Never guess randomly (negative marking!)
 4. Practice speed — 60 min for 80 questions = 45 sec per question`,
-    author: "Exam Bangla Team",
+    author: "Study With RootX Team",
     date: "2025-05-15",
     category: "SSC GD",
     slug: "ssc-gd-scoring-strategy",
@@ -1832,3 +1833,4 @@ export const LEADERBOARD_DATA: LeaderboardUser[] = [
 // PSC IDO subjects and chapters (notes and MCQs are loaded on demand from /public/ido)
 SUBJECTS_DATA.push(...IDO_SUBJECTS);
 TOPICS_DATA.push(...IDO_TOPICS);
+BLOGS_DATA.unshift(...SEO_BLOG_POSTS);

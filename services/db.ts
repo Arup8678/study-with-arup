@@ -229,7 +229,10 @@ export const dbService = {
   async getBlogs(): Promise<BlogItem[]> {
     if (isSupabaseConfigured && supabase) {
       const { data, error } = await supabase.from("blogs").select("*");
-      if (!error && data) return data as BlogItem[];
+      if (!error && data) {
+        const list = data as BlogItem[];
+        return [...BLOGS_DATA.filter(b => !list.some(x => x.slug === b.slug)), ...list];
+      }
     }
     return BLOGS_DATA;
   },

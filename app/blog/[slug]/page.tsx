@@ -6,16 +6,17 @@ import { useRouter } from "next/navigation";
 import { Clock, User, Calendar, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { dbService } from "@/services/db";
 import { BlogItem } from "@/types";
+import { BLOGS_DATA } from "@/services/mockData";
+import BlogContent from "@/components/BlogContent";
 
 export default function BlogDetailPage({ params }: { params: { slug: string } }) {
   const slug = params?.slug;
-  const [blog, setBlog] = useState<BlogItem | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [blog, setBlog] = useState<BlogItem | null>(() => BLOGS_DATA.find(b => b.slug === slug) ?? null);
+  const [loading, setLoading] = useState(() => !BLOGS_DATA.some(b => b.slug === slug));
   const router = useRouter();
 
   useEffect(() => {
     if (!slug) return;
-    setLoading(true);
     dbService.getBlogBySlug(slug).then(data => {
       if (!data) {
         router.push("/blog");
@@ -69,8 +70,8 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
       </div>
 
       {/* Main Content Area */}
-      <article className="prose prose-slate dark:prose-invert max-w-none text-slate-750 dark:text-slate-350 leading-relaxed space-y-4 whitespace-pre-line bg-white dark:bg-slate-800/40 p-6 sm:p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800/30 shadow-sm font-sans">
-        {blog.content}
+      <article className="prose prose-slate dark:prose-invert max-w-none text-slate-750 dark:text-slate-350 leading-relaxed space-y-4 bg-white dark:bg-slate-800/40 p-6 sm:p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800/30 shadow-sm font-sans">
+        <BlogContent content={blog.content} />
       </article>
 
       {/* Tags section */}
