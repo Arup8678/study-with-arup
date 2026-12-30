@@ -4,8 +4,9 @@ import React from "react";
 import Link from "next/link";
 import IdoCourseBanner from "@/components/IdoCourseBanner";
 import EthicalHackingBanner from "@/components/EthicalHackingBanner";
+import NewExamCoursesBanner from "@/components/NewExamCoursesBanner";
 import LandingImageShowcase from "@/components/LandingImageShowcase";
-import { IDO_COURSE } from "@/lib/course";
+import { IDO_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE } from "@/lib/course";
 import { TECH_COURSES, SPIRITUAL_SECTIONS } from "@/lib/catalog";
 
 const EXAM_PILLS = [
@@ -71,12 +72,24 @@ export default function HomePage() {
           </Link>
 
           {/* Course offer pill */}
-          <div>
+          <div className="flex flex-wrap justify-center gap-2">
             <Link
               href="/courses/psc-ido"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-rose-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition-transform"
             >
               🔥 New: PSC IDO Course ₹{IDO_COURSE.offerPrice} →
+            </Link>
+            <Link
+              href={`/courses/${PANCHAYAT_COURSE.slug}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-green-600 to-teal-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition-transform"
+            >
+              🏡 New: WBPSC Panchayat ₹{PANCHAYAT_COURSE.offerPrice} →
+            </Link>
+            <Link
+              href={`/courses/${KP_CONSTABLE_COURSE.slug}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-700 to-sky-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition-transform"
+            >
+              👮 New: KP Constable ₹{KP_CONSTABLE_COURSE.offerPrice} →
             </Link>
           </div>
 
@@ -104,6 +117,7 @@ export default function HomePage() {
 
       {/* ── PAID COURSE AD ─────────────────────────── */}
       <IdoCourseBanner />
+      <NewExamCoursesBanner />
       <EthicalHackingBanner />
 
       {/* ── TECH COURSES ─────────────────────────── */}
