@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
-import { IDO_COURSE, ETHICAL_HACKING_COURSE as EH } from "@/lib/course";
+import { IDO_COURSE, ETHICAL_HACKING_COURSE as EH, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE } from "@/lib/course";
+
+const NEW_EXAM_COURSES = [
+  { c: PANCHAYAT_COURSE, emoji: "🏡", blurb: "Live + recorded classes, chapter-wise & full mocks, doubt clearing" },
+  { c: KP_CONSTABLE_COURSE, emoji: "👮", blurb: "New syllabus • Prelims + Final • live + recorded classes, full mocks" },
+];
 import { TECH_COURSES } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "Courses: PSC IDO, AI, Cybersecurity, Web Development | Study With RootX",
-  description: "All Study With RootX courses: WBPSC IDO exam course plus upcoming AI, Cybersecurity and Full-Stack Web Development (Frontend, Backend, Database) courses.",
+  title: "Courses: PSC IDO, WB Panchayat, KP Constable, AI, Cybersecurity, Web Development | Study With RootX",
+  description: "All Study With RootX courses: WBPSC IDO, WB Panchayat and Kolkata Police Constable exam courses plus upcoming AI, Cybersecurity and Full-Stack Web Development (Frontend, Backend, Database) courses.",
 };
 
 export default function CoursesPage() {
@@ -40,6 +45,23 @@ export default function CoursesPage() {
             </div>
           </div>
         </Link>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {NEW_EXAM_COURSES.map(({ c, emoji, blurb }) => (
+            <Link
+              key={c.id}
+              href={`/courses/${c.slug}`}
+              className={`group block relative overflow-hidden rounded-2xl bg-gradient-to-r ${c.theme.hero} text-white p-6 shadow-lg hover:-translate-y-1 transition-all`}
+            >
+              <span className="px-2.5 py-0.5 rounded-full bg-white text-slate-900 text-[10px] font-black uppercase tracking-widest">{c.enrollmentOpen ? "New • Enrolling now" : "Coming soon"}</span>
+              <h3 className="mt-2 text-lg font-extrabold font-heading">{emoji} {c.title}</h3>
+              <p className="text-white/85 text-sm">{blurb}</p>
+              <div className="mt-3 flex items-baseline gap-2">
+                {c.regularPrice > c.offerPrice && <span className="text-white/75 line-through text-sm">₹{c.regularPrice}</span>}
+                <span className="text-3xl font-black">₹{c.offerPrice}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Tech courses */}
