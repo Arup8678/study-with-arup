@@ -63,6 +63,9 @@ export default function Footer() {
               <li><Link href="/courses/psc-ido" className="hover:text-white transition-colors">PSC IDO Course</Link></li>
               <li><Link href="/courses/ethical-hacking-ai" className="hover:text-white transition-colors">Ethical Hacking (AI)</Link></li>
               <li><Link href="/courses/wbp-constable" className="hover:text-white transition-colors">WBP Constable Course</Link></li>
+              <li><Link href="/courses/wbp-lady-constable" className="hover:text-white transition-colors">WBP Lady Constable Course</Link></li>
+              <li><Link href="/courses/railway-group-d" className="hover:text-white transition-colors">Railway Group D Course</Link></li>
+              <li><Link href="/courses/psc-school-si" className="hover:text-white transition-colors">PSC School SI Course</Link></li>
               <li><Link href="/courses/wb-panchayat" className="hover:text-white transition-colors">WB Panchayat Course</Link></li>
               <li><Link href="/courses/kp-constable" className="hover:text-white transition-colors">KP Constable Course</Link></li>
               <li><Link href="/spiritual/meditation" className="hover:text-white transition-colors">Meditation</Link></li>

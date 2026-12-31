@@ -278,8 +278,8 @@ export const WBP_CONSTABLE_COURSE = {
   title: "WBP Constable Complete Course 2026",
   subtitle: "West Bengal's best WBP Constable course • Prelims + Final + PET/PMT + Interview • by Study With RootX",
   shortName: "WBP Constable course",
-  regularPrice: 299, // flat ₹299 (set regularPrice above offerPrice to show a discount)
-  offerPrice: 299,
+  regularPrice: 499, // flat ₹499 (set regularPrice above offerPrice to show a discount)
+  offerPrice: 499,
   offerLabel: "Course fee",
   enrollmentOpen: true,
   whatsappGroup: WHATSAPP_GROUP_URL,
@@ -335,7 +335,179 @@ export const WBP_CONSTABLE_COURSE = {
   },
 } satisfies PaidCourse;
 
-export const PAID_COURSES: PaidCourse[] = [IDO_COURSE, WBP_CONSTABLE_COURSE, ETHICAL_HACKING_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE];
+const COMMON = {
+  offerLabel: "Course fee",
+  enrollmentOpen: true,
+  whatsappGroup: WHATSAPP_GROUP_URL,
+  startDate: "New batch: date to be announced",          // PLACEHOLDER
+  mode: "Online (live + recorded), Bengali & English",   // PLACEHOLDER
+  qrImagePath: "/payment-qr.png",
+  upiId: UPI_ID,
+  payeeName: UPI_PAYEE,
+  supportPhone: "8944907578",
+} as const;
+
+// ── WBP Lady Constable (West Bengal Police) ─────────────────
+// PLACEHOLDERS: startDate, duration and mode are draft values.
+export const WBP_LADY_CONSTABLE_COURSE = {
+  ...COMMON,
+  id: "wbp-lady-constable-2026",
+  slug: "wbp-lady-constable",
+  title: "WBP Lady Constable Complete Course 2026",
+  subtitle: "West Bengal Police Lady Constable • Prelims + Final + PET/PMT + Interview • by Study With RootX",
+  shortName: "WBP Lady Constable course",
+  regularPrice: 499, // flat ₹499
+  offerPrice: 499,
+  duration: "4 months • 6 live classes a week",          // PLACEHOLDER
+  storageKey: "rootx_wbp_lady_constable_enrollment",
+  afterEnroll: { href: "/exams/wbp-constable/prepare", label: "Start Preparing →" },
+  features: [
+    ...EXAM_SUPPORT_FEATURES,
+    "Complete Prelims + Final syllabus: GK, Maths, Reasoning & English",
+    "WBP Lady Constable previous-year questions solved chapter-wise",
+    "West Bengal special GK capsule + monthly current affairs",
+    "PET/PMT plan for women and interview guidance",
+  ],
+  audience: [
+    "Madhyamik-pass women applying for WBP Lady Constable",
+    "Candidates preparing for both the Prelims and the Final written exam",
+    "Beginners who need Maths and Reasoning from the basics, in Bengali",
+    "Repeaters who want more mock tests and PYQ practice",
+  ],
+  outcomes: [
+    "Clear the Prelims (GK, Maths, Reasoning) with a safe score",
+    "Score high in the Final written exam and the interview",
+    "Practise every chapter with a chapter-wise mock test and previous-year questions",
+    "Take full mock tests in the real OMR pattern with negative marking",
+    "Be ready for the PET/PMT and medical",
+  ],
+  modules: [
+    { title: "General Awareness & GK", topics: ["Indian & WB history, geography, polity, economy", "General science", "West Bengal special GK", "Current affairs: monthly capsules"] },
+    { title: "Elementary Mathematics (Madhyamik level)", topics: ["Number system, simplification, HCF & LCM", "Percentage, ratio, average, ages", "Profit & loss, interest", "Time & work, speed & distance, mensuration"] },
+    { title: "Reasoning & Logical Analysis", topics: ["Series, analogy, coding-decoding", "Blood relation, direction, ranking", "Syllogism, Venn diagram", "Non-verbal reasoning"] },
+    { title: "English (Final exam)", topics: ["Grammar basics", "Vocabulary", "Fill in the blanks, error spotting", "Comprehension"] },
+    { title: "PYQ, Mock Tests & Revision", topics: ["Lady Constable previous-year papers solved", "Chapter-wise tests", "Full Prelims + Final mock tests (OMR pattern)", "Short revision notes"] },
+    { title: "PET/PMT, Interview & Medical", topics: ["PET running plan for women", "PMT height standards", "Interview guidance", "Document & medical checklist"] },
+  ],
+  notice: {
+    title: "Exam pattern note",
+    points: ["Always check the official WBPRB notice (prb.wb.gov.in) for the current pattern, PET/PMT standards and eligibility."],
+  },
+  theme: {
+    hero: "from-fuchsia-900 via-purple-800 to-pink-600",
+    button: "from-pink-500 to-fuchsia-600 hover:from-pink-600 hover:to-fuchsia-700",
+    step: "bg-pink-500",
+    ring: "focus:ring-pink-500",
+    price: "text-pink-600",
+  },
+} satisfies PaidCourse;
+
+// ── Railway Group D (RRB Level 1) ───────────────────────────
+// PLACEHOLDERS: startDate, duration and mode are draft values.
+export const RAILWAY_GROUP_D_COURSE = {
+  ...COMMON,
+  id: "railway-group-d-2026",
+  slug: "railway-group-d",
+  title: "Railway Group D Complete Course 2026",
+  subtitle: "RRB Group D (Level 1) • CBT + PET • in Bengali • by Study With RootX",
+  shortName: "Railway Group D course",
+  regularPrice: 499, // flat ₹499
+  offerPrice: 499,
+  duration: "4 months • 6 live classes a week",          // PLACEHOLDER
+  storageKey: "rootx_railway_group_d_enrollment",
+  features: [
+    ...EXAM_SUPPORT_FEATURES,
+    "Full CBT syllabus: Maths, Reasoning, General Science, GK & Current Affairs",
+    "RRB Group D previous-year questions solved chapter-wise",
+    "Full mock tests in the CBT pattern (100 Qs, 90 min)",
+    "PET training plan and document verification guidance",
+  ],
+  audience: [
+    "10th-pass / ITI candidates applying for RRB Group D (Level 1) posts",
+    "Bengali-medium students who want Railway preparation in Bengali",
+    "Beginners who need Maths and Science from the basics",
+    "Repeaters who want more CBT mock tests",
+  ],
+  outcomes: [
+    "Cover all four CBT sections with chapter-wise practice",
+    "Score well with smart attempt strategy (1/3 negative marking)",
+    "Solve RRB Group D previous-year questions topic by topic",
+    "Be ready for the PET, document verification and medical",
+  ],
+  modules: [
+    { title: "Mathematics", topics: ["Number system, BODMAS, decimals, fractions", "Percentage, ratio, average, profit & loss", "Interest, time & work, speed & distance", "Mensuration, geometry, trigonometry basics"] },
+    { title: "General Intelligence & Reasoning", topics: ["Analogy, series, coding-decoding", "Blood relation, direction, ranking", "Syllogism, Venn diagram, statement-conclusion", "Non-verbal reasoning"] },
+    { title: "General Science (10th level)", topics: ["Physics", "Chemistry", "Life Science / Biology"] },
+    { title: "General Awareness & Current Affairs", topics: ["Indian history, geography, polity, economy", "Science & technology, sports, culture", "Railway GK", "Monthly current affairs capsules"] },
+    { title: "PYQ, Mock Tests & Revision", topics: ["Previous-year CBT papers solved", "Chapter-wise tests", "Full CBT mock tests with all-India style rank", "Formula and fact sheets"] },
+    { title: "PET & Documents", topics: ["PET training plan (weight carrying + running)", "Document verification checklist", "Medical standards overview"] },
+  ],
+  notice: {
+    title: "Exam pattern note",
+    points: ["Pattern shown follows recent RRB Group D notices. Always check the official RRB notice (CEN) for your recruitment year."],
+  },
+  theme: {
+    hero: "from-red-900 via-rose-800 to-orange-600",
+    button: "from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700",
+    step: "bg-red-500",
+    ring: "focus:ring-red-500",
+    price: "text-red-600",
+  },
+} satisfies PaidCourse;
+
+// ── WBPSC Sub-Inspector of Schools (School SI) ──────────────
+// PLACEHOLDERS: startDate, duration and mode are draft values.
+export const PSC_SCHOOL_SI_COURSE = {
+  ...COMMON,
+  id: "psc-school-si-2026",
+  slug: "psc-school-si",
+  title: "PSC School SI Complete Course 2026",
+  subtitle: "WBPSC Sub-Inspector of Schools • Prelims + Mains + Interview • by Study With RootX",
+  shortName: "PSC School SI course",
+  regularPrice: 499, // flat ₹499
+  offerPrice: 499,
+  duration: "5 months • 5 live classes a week",          // PLACEHOLDER
+  storageKey: "rootx_psc_school_si_enrollment",
+  features: [
+    ...EXAM_SUPPORT_FEATURES,
+    "Prelims + Mains syllabus with WB-focused General Studies",
+    "WBPSC previous-year questions solved chapter-wise",
+    "Mains answer-writing practice with feedback",
+    "Interview (personality test) guidance",
+  ],
+  audience: [
+    "Graduates applying for WBPSC Sub-Inspector of Schools",
+    "Candidates preparing for the Prelims and the descriptive Mains together",
+    "WBCS / Miscellaneous aspirants who want a related target exam",
+  ],
+  outcomes: [
+    "Clear the objective Prelims with a safe score",
+    "Write structured Mains answers within the word and time limit",
+    "Practise every chapter with chapter-wise tests and PYQs",
+    "Face the interview with confidence",
+  ],
+  modules: [
+    { title: "General Studies", topics: ["History of India & Bengal", "Geography of India & WB", "Indian polity & economy", "General science"] },
+    { title: "Current Affairs & WB GK", topics: ["National & international events", "West Bengal schemes and education policy", "Monthly current affairs capsules"] },
+    { title: "English & Language", topics: ["Grammar & vocabulary", "Comprehension, precis, letter writing", "Bengali language paper practice"] },
+    { title: "Arithmetic & Reasoning", topics: ["Percentage, ratio, average, interest", "Time & work, speed & distance", "Logical reasoning"] },
+    { title: "Mains Answer Writing", topics: ["Answer structure and presentation", "Weekly descriptive tests", "Model answers"] },
+    { title: "PYQ, Mock Tests & Interview", topics: ["WBPSC previous-year papers solved", "Full Prelims mock tests", "Mock interviews"] },
+  ],
+  notice: {
+    title: "Exam pattern note",
+    points: ["Always check the latest WBPSC notification (wbpsc.gov.in) for the current pattern, papers and eligibility."],
+  },
+  theme: {
+    hero: "from-emerald-900 via-teal-800 to-lime-600",
+    button: "from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700",
+    step: "bg-teal-500",
+    ring: "focus:ring-teal-500",
+    price: "text-teal-600",
+  },
+} satisfies PaidCourse;
+
+export const PAID_COURSES: PaidCourse[] = [IDO_COURSE, WBP_CONSTABLE_COURSE, WBP_LADY_CONSTABLE_COURSE, RAILWAY_GROUP_D_COURSE, PSC_SCHOOL_SI_COURSE, ETHICAL_HACKING_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE];
 
 export function getPaidCourse(id: string | undefined | null): PaidCourse | undefined {
   return PAID_COURSES.find(c => c.id === id);

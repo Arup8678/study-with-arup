@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
-import { IDO_COURSE, ETHICAL_HACKING_COURSE as EH, WBP_CONSTABLE_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE } from "@/lib/course";
+import { IDO_COURSE, ETHICAL_HACKING_COURSE as EH, WBP_CONSTABLE_COURSE, WBP_LADY_CONSTABLE_COURSE, RAILWAY_GROUP_D_COURSE, PSC_SCHOOL_SI_COURSE, PANCHAYAT_COURSE, KP_CONSTABLE_COURSE } from "@/lib/course";
 
 const NEW_EXAM_COURSES = [
   { c: WBP_CONSTABLE_COURSE, emoji: "🛡️", blurb: "West Bengal's best WBP Constable course • Prelims + Final • PYQs, full mocks, PET/PMT" },
+  { c: WBP_LADY_CONSTABLE_COURSE, emoji: "👮‍♀️", blurb: "Prelims + Final for women candidates • PYQs, full mocks, PET/PMT, interview" },
+  { c: RAILWAY_GROUP_D_COURSE, emoji: "🚆", blurb: "RRB Level 1 CBT: Maths, Reasoning, Science, GK • full CBT mocks, PET plan" },
+  { c: PSC_SCHOOL_SI_COURSE, emoji: "🏫", blurb: "WBPSC Sub-Inspector of Schools • Prelims + Mains answer writing + interview" },
   { c: PANCHAYAT_COURSE, emoji: "🏡", blurb: "Live + recorded classes, chapter-wise & full mocks, doubt clearing" },
   { c: KP_CONSTABLE_COURSE, emoji: "👮", blurb: "New syllabus • Prelims + Final • live + recorded classes, full mocks" },
 ];
 import { TECH_COURSES } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "Courses: PSC IDO, WBP Constable, WB Panchayat, KP Constable, AI, Cybersecurity, Web Development | Study With RootX",
+  title: "Courses: PSC IDO, WBP Constable, WBP Lady Constable, Railway Group D, PSC School SI, WB Panchayat, KP Constable, AI, Cybersecurity, Web Development | Study With RootX",
   alternates: { canonical: "/courses" },
-  description: "All Study With RootX courses: WBPSC IDO, WBP Constable, WB Panchayat and Kolkata Police Constable exam courses plus upcoming AI, Cybersecurity and Full-Stack Web Development (Frontend, Backend, Database) courses.",
+  description: "All Study With RootX courses: WBPSC IDO, WBP Constable, WBP Lady Constable, Railway Group D, PSC School SI (Sub-Inspector of Schools), WBP Lady Constable, Railway Group D, PSC School SI, WB Panchayat and Kolkata Police Constable exam courses plus upcoming AI, Cybersecurity and Full-Stack Web Development (Frontend, Backend, Database) courses.",
 };
 
 export default function CoursesPage() {

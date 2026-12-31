@@ -5,7 +5,7 @@ import { courseLd, pageMeta } from "@/lib/seo";
 import { WBP_CONSTABLE_COURSE as C } from "@/lib/course";
 
 const TITLE = `${C.title} — ₹${C.offerPrice} | Study With RootX`;
-const DESCRIPTION = "West Bengal's best WBP Constable course for just ₹299: live + recorded classes in Bengali, chapter-wise and full mock tests (Prelims + Final), WBP previous-year questions, WB GK capsule, PET/PMT and interview guidance, doubt clearing.";
+const DESCRIPTION = "West Bengal's best WBP Constable course for just ₹499: live + recorded classes in Bengali, chapter-wise and full mock tests (Prelims + Final), WBP previous-year questions, WB GK capsule, PET/PMT and interview guidance, doubt clearing.";
 
 export const metadata: Metadata = pageMeta({
   title: TITLE,
