@@ -4,11 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { FileText, Search, Clock, ArrowRight, User } from "lucide-react";
 import { dbService } from "@/services/db";
+import { BLOGS_DATA } from "@/services/mockData";
 import { BlogItem } from "@/types";
 
 export default function BlogListPage() {
-  const [blogs, setBlogs] = useState<BlogItem[]>([]);
-  const [filteredBlogs, setFilteredBlogs] = useState<BlogItem[]>([]);
+  const [blogs, setBlogs] = useState<BlogItem[]>(BLOGS_DATA);
+  const [filteredBlogs, setFilteredBlogs] = useState<BlogItem[]>(BLOGS_DATA);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
 
